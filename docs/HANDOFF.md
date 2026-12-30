@@ -1,47 +1,19 @@
-# be-flex-train 接手紀錄
+# be-flex-train — 交接文件（HANDOFF）
 
-## 施工前查核與適用條件
+- **版本**：`v001 · Beta`
+- **地區分類**：`(A)` 類比利時限定（`data-region="BE"`，法／荷／英三語 `[fr, nl, en]` UI ＋ 18 語 `tools/directory-names.json`）
+- **測試矩陣**：[tools/test-profile.json](../tools/test-profile.json)（`status: "confirmed"`, `v001`）
+- **發布狀態**：已完成 Codex Round-2 獨立官方法規與程式碼審核（`94/100 PASS: 0 P0 / 0 P1`，3,132 組交叉驗算零差異）、本機 `main` commit 與 Local `catalog.mjs` 登記，待 GH 發布員單線建倉、推送與投遞 `directory-queue`。
 
-- R227 開工、動手、送驗、複驗、交付發布前及收到更新時查共用庫 docs/RULE-DELTA.md。記錄原採用 audit 回條、條款修訂、依據版本、任務、版號與完整 SHA、補驗或沿用依據，保留前一筆。未補驗不得沿用舊通過。
+## 官方依據（2026-02-01 生效）
+- **SNCB / NMBS 2026-02-01 官方 2 等車廂成人尖峰票價表（不含 Train+）**（`belgiantrain.be` / `nmbs.be` / `sncb.be`，+2.60%，116 km 起套用 120 km 上限）：
+  - **30 km**：Standard Annual €1,456（CCT 19/9 法定補助 €1,026）、Flex 80 €902（CCT €636）、Flex 120 €1,194（CCT €842）、單程來回 €13.00。
+  - **50 km**：Standard Annual €2,042（CCT 19/9 法定補助 €1,440）、Flex 80 €1,266（CCT €893）、Flex 120 €1,674（CCT €1,181）、單程來回 €19.80。
+  - **120 km 上限**：Standard Annual €3,461（CCT 19/9 法定補助 €2,441）、Flex 80 €2,146（CCT €1,513）、Flex 120 €2,838（CCT €2,002）、單程來回 €42.60。
+- **自訂路線與模型假設**：非上述三組官方距離時，`routeMode` 自動切換為 `custom`，並明確標示 62% / 82% 與 70.48% 為參考近似值。超出 80/120 天加計全額單程來回票屬建模假設（SNCB 亦允許配額用盡後重購新 Flex）；單程來回票假設未獲補助（請依各產業／公司團體協約確認）；80/20 第三方代付（80% 雇主 + 20% 聯邦政府）始免自付額。
 
-- R223 開工及收尾跑 `node ../webapp-kit/tools/knowledge-links.mjs inbox be-flex-train`，依 [知識庫](KNOWLEDGE.md) 更新宣告。記錄應複驗、提煉與不必同步的原因，投遞、實收、逐案採用證據或不適用理由、獨立複驗或覆核分列。既有投遞須追到獨立通過。R225 逐問題記 ID、版號、問題與解法、處置、依據、影響和實測，P0/P1 交獨立覆核。
-
-- [核心任務與設備適用矩陣](../tools/test-profile.json) 為唯一設定。從本專案執行 `node ../webapp-kit/tools/test-profile.mjs .` 取得同源摘要。初審用 `--packet`。開工前核對真人定案、必要硬體與支援範圍，交付前核對版號並確認，草案不算驗收通過。
-
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
-
-## 預覽編號
-
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
-
-## 歷史版本
-
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
-
-## 正式站瀏覽統計
-
-- 使用 taione 的 GoatCounter，限定正式站 /be-flex-train/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 be-flex-train 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+## 核心架構與品質防護
+- 單一來源計算核心：`tools/calculator-kit/descriptor.json` 經 `upgrade-fleet.mjs` 編譯至 `calc-descriptor.js` 與 `calc-kit.js`，全精確 `BigInt` 歐分（`HALF_UP` / `CEIL`）。
+- 若 Flex 80 自付額高於 80 趟單程來回票，回本天數輸出 `-1`（介面顯示 `None (> 80 d)` / `Aucun (> 80 j)` / `Geen (> 80 d)`）。
+- 14 筆獨立手算 Oracle（含官方三距離精確表與不可達回本邊界案例）＋ 8 項 R230 探針（`tools/oracles/index.json`）。
+- 預設拒絕分享隱私（`privacy.share: "none"`），`derivedOutputIds` 涵蓋全部結果欄位與 `traceRuleVal`。

@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "BE-FLX-AMOUNT-001: Exact EUR cents parser (1.00..10000.00 EUR) accepting comma decimals and rejecting grouping spaces/dots, sub-cent precision, and negatives",
+      "regional": true
+    },
+    "standardAnnualField": {
+      "kind": "field",
+      "basis": "BE-FLX-FIELD-STD-001: standardAnnualCents accepts 1,00..10000,00 EUR and retracts standardNetCents on empty, negative, <1,00, sub-cent, or >10000,00",
+      "regional": true
+    },
+    "singleReturnField": {
+      "kind": "field",
+      "basis": "BE-FLX-FIELD-RET-001: singleReturnCents accepts 1,00..500,00 EUR and retracts singleTicketsTotalCents on empty, <1,00, sub-cent, or >500,00",
+      "regional": true
+    },
+    "commuteDaysField": {
+      "kind": "field",
+      "basis": "BE-FLX-FIELD-DAYS-001: commuteDaysPerYear accepts 0..260 and retracts singleTicketsTotalCents on empty, negative, fractional, or >260",
+      "regional": true
+    },
+    "singleToFlex80Crossover": {
+      "kind": "boundary",
+      "basis": "BE-FLX-BOUNDARY-SINGLE-FLEX80: Official 30 km CCT 19/9 flips from Single Return (20d) to Flex 80 (21d)",
+      "regional": true
+    },
+    "flex80ToFlex120Crossover": {
+      "kind": "boundary",
+      "basis": "BE-FLX-BOUNDARY-FLEX80-FLEX120: Official 30 km CCT 19/9 flips from Flex 80 + extra returns (86d) to Flex 120 (87d)",
+      "regional": true
+    },
+    "flex120ToStandardCrossover": {
+      "kind": "boundary",
+      "basis": "BE-FLX-BOUNDARY-FLEX120-STD: Official 30 km CCT 19/9 flips from Flex 120 + extra returns (125d) to Standard Annual (126d exact tie)",
+      "regional": true
+    },
+    "freelanceSingleToFlex80Crossover": {
+      "kind": "boundary",
+      "basis": "BE-FLX-BOUNDARY-FREELANCE: Official 30 km 0% subsidy flips from Single Return (69d) to Flex 80 (70d)",
+      "regional": true
+    }
+  }
+}

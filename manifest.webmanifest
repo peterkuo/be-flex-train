@@ -1,7 +1,7 @@
 {
-  "name": "be-flex-train",
-  "short_name": "be-flex-train",
-  "lang": "en",
+  "name": "SNCB/NMBS Flex Season Ticket 2026",
+  "short_name": "BE Flex Train",
+  "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

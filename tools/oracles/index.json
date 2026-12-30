@@ -1,0 +1,740 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "be-flex-train",
+  "cases": [
+    {
+      "id": "BE-FLX-01-DEFAULT-HYBRID-2D-BRUSSELS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "SNCB-NMBS-2026-02-01-30km-Exact-CNT-CCT19-9"
+      ],
+      "input": {
+        "routeMode": "30km",
+        "standardAnnualCents": "1456,00",
+        "singleReturnCents": "13,00",
+        "employerShareBps": "7048",
+        "commuteDaysPerYear": "78"
+      },
+      "expected": {
+        "standardAnnualGrossCents": "145600",
+        "singleReturnEffectiveCents": "1300",
+        "standardEmployerCents": "102600",
+        "standardNetCents": "43000",
+        "flex80GrossCents": "90200",
+        "flex80EmployerCents": "63600",
+        "flex80PassNetCents": "26600",
+        "extraDaysOver80": "0",
+        "flex80TotalNetCents": "26600",
+        "flex120GrossCents": "119400",
+        "flex120EmployerCents": "84200",
+        "flex120PassNetCents": "35200",
+        "extraDaysOver120": "0",
+        "flex120TotalNetCents": "35200",
+        "singleTicketsTotalCents": "101400",
+        "minNetCents": "26600",
+        "savingsVsNextBestCents": "8600",
+        "savingsVsSingleCents": "74800",
+        "breakEvenFlex80VsSingle": "21",
+        "breakEvenStandardVsSingle": "34",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "Official 2026-02-01 30 km table: Standard 1456 - 1026 = 430 EUR; Flex 80 902 - 636 = 266 EUR; Flex 120 1194 - 842 = 352 EUR; Return = 13.00 EUR",
+        "78 days: Single = 1014 EUR; Flex 80 (266 EUR) beats Flex 120 (352 EUR) by 86 EUR; breakEvenFlex80 = ceil(26600/1300) = 21 d"
+      ]
+    },
+    {
+      "id": "BE-FLX-02-HYBRID-3D-ANTWERP-50KM",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "SNCB-NMBS-2026-02-01-50km-Exact-CNT-CCT19-9"
+      ],
+      "input": {
+        "routeMode": "50km",
+        "standardAnnualCents": "2042,00",
+        "singleReturnCents": "19,80",
+        "employerShareBps": "7048",
+        "commuteDaysPerYear": "118"
+      },
+      "expected": {
+        "standardAnnualGrossCents": "204200",
+        "singleReturnEffectiveCents": "1980",
+        "standardEmployerCents": "144000",
+        "standardNetCents": "60200",
+        "flex80GrossCents": "126600",
+        "flex80EmployerCents": "89300",
+        "flex80PassNetCents": "37300",
+        "extraDaysOver80": "38",
+        "flex80TotalNetCents": "112540",
+        "flex120GrossCents": "167400",
+        "flex120EmployerCents": "118100",
+        "flex120PassNetCents": "49300",
+        "extraDaysOver120": "0",
+        "flex120TotalNetCents": "49300",
+        "singleTicketsTotalCents": "233640",
+        "minNetCents": "49300",
+        "savingsVsNextBestCents": "10900",
+        "savingsVsSingleCents": "184340",
+        "breakEvenFlex80VsSingle": "19",
+        "breakEvenStandardVsSingle": "31",
+        "bestOptionCode": "3"
+      },
+      "derivation": [
+        "Official 2026-02-01 50 km table: Standard 2042 - 1440 = 602 EUR; Flex 80 1266 - 893 = 373 EUR (+ 38*19.80 = 1125.40); Flex 120 1674 - 1181 = 493 EUR",
+        "Flex 120 (493 EUR) beats Standard (602 EUR) by 109 EUR"
+      ]
+    },
+    {
+      "id": "BE-FLX-03-FULL-5D-COMMUTER-50KM",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "SNCB-NMBS-2026-02-01-50km-FullTime-215d"
+      ],
+      "input": {
+        "routeMode": "50km",
+        "standardAnnualCents": "2042,00",
+        "singleReturnCents": "19,80",
+        "employerShareBps": "7048",
+        "commuteDaysPerYear": "215"
+      },
+      "expected": {
+        "standardNetCents": "60200",
+        "extraDaysOver80": "135",
+        "flex80TotalNetCents": "304600",
+        "extraDaysOver120": "95",
+        "flex120TotalNetCents": "237400",
+        "singleTicketsTotalCents": "425700",
+        "minNetCents": "60200",
+        "savingsVsNextBestCents": "177200",
+        "savingsVsSingleCents": "365500",
+        "bestOptionCode": "4"
+      },
+      "derivation": [
+        "50 km at 215 days: Standard Annual (602 EUR) beats Flex 120 (493 + 95*19.80 = 2374 EUR) by 1772 EUR"
+      ]
+    },
+    {
+      "id": "BE-FLX-04-FREELANCE-1D-0PCT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "SNCB-NMBS-2026-02-01-30km-Freelance-0pct"
+      ],
+      "input": {
+        "routeMode": "30km",
+        "standardAnnualCents": "1456,00",
+        "singleReturnCents": "13,00",
+        "employerShareBps": "0",
+        "commuteDaysPerYear": "45"
+      },
+      "expected": {
+        "standardNetCents": "145600",
+        "flex80TotalNetCents": "90200",
+        "flex120TotalNetCents": "119400",
+        "singleTicketsTotalCents": "58500",
+        "minNetCents": "58500",
+        "savingsVsNextBestCents": "31700",
+        "savingsVsSingleCents": "0",
+        "breakEvenFlex80VsSingle": "70",
+        "breakEvenStandardVsSingle": "112",
+        "bestOptionCode": "1"
+      },
+      "derivation": [
+        "30 km at 0% subsidy, 45 days: Single Returns (585 EUR) beat Flex 80 (902 EUR) by 317 EUR; breakEvenFlex80 = ceil(90200/1300) = 70 d"
+      ]
+    },
+    {
+      "id": "BE-FLX-05-LONG-120KM-CAP-CCT19-90D",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "SNCB-NMBS-2026-02-01-120km-Cap-Exact-CNT-CCT19-9"
+      ],
+      "input": {
+        "routeMode": "120km",
+        "standardAnnualCents": "3461,00",
+        "singleReturnCents": "42,60",
+        "employerShareBps": "7048",
+        "commuteDaysPerYear": "90"
+      },
+      "expected": {
+        "standardAnnualGrossCents": "346100",
+        "standardEmployerCents": "244100",
+        "standardNetCents": "102000",
+        "flex80GrossCents": "214600",
+        "flex80EmployerCents": "151300",
+        "flex80PassNetCents": "63300",
+        "extraDaysOver80": "10",
+        "flex80TotalNetCents": "105900",
+        "flex120GrossCents": "283800",
+        "flex120EmployerCents": "200200",
+        "flex120TotalNetCents": "83600",
+        "singleTicketsTotalCents": "383400",
+        "minNetCents": "83600",
+        "savingsVsNextBestCents": "18400",
+        "savingsVsSingleCents": "299800",
+        "breakEvenFlex80VsSingle": "15",
+        "breakEvenStandardVsSingle": "24",
+        "bestOptionCode": "3"
+      },
+      "derivation": [
+        "Official 120 km cap (from 116 km): Standard 3461 - 2441 = 1020 EUR; Flex 80 2146 - 1513 = 633 (+ 10*42.60 = 1059); Flex 120 2838 - 2002 = 836 EUR -> Flex 120 wins by 184 EUR vs Standard"
+      ]
+    },
+    {
+      "id": "BE-FLX-06-TIERS-PAYANT-80-20-FREE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "Tiers-Payant-80-20-Qualifying-Free"
+      ],
+      "input": {
+        "routeMode": "30km",
+        "standardAnnualCents": "1456,00",
+        "singleReturnCents": "13,00",
+        "employerShareBps": "10000",
+        "commuteDaysPerYear": "85"
+      },
+      "expected": {
+        "standardEmployerCents": "145600",
+        "standardNetCents": "0",
+        "flex80PassNetCents": "0",
+        "extraDaysOver80": "5",
+        "flex80TotalNetCents": "6500",
+        "flex120TotalNetCents": "0",
+        "singleTicketsTotalCents": "110500",
+        "minNetCents": "0",
+        "savingsVsNextBestCents": "0",
+        "savingsVsSingleCents": "110500",
+        "breakEvenFlex80VsSingle": "0",
+        "breakEvenStandardVsSingle": "0",
+        "bestOptionCode": "4"
+      },
+      "derivation": [
+        "Qualifying 80/20 Third-Party Payer (80% employer + 20% Federal State): Standard & Flex 120 both 0 EUR -> tie-breaker selects unlimited Standard Annual (code 4)"
+      ]
+    },
+    {
+      "id": "BE-FLX-07-OVER-80-CROSSOVER-BEFORE-86D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "30km-Flex80-vs-Flex120-86d"
+      ],
+      "input": {
+        "routeMode": "30km",
+        "standardAnnualCents": "1456,00",
+        "singleReturnCents": "13,00",
+        "employerShareBps": "7048",
+        "commuteDaysPerYear": "86"
+      },
+      "expected": {
+        "extraDaysOver80": "6",
+        "flex80TotalNetCents": "34400",
+        "flex120TotalNetCents": "35200",
+        "minNetCents": "34400",
+        "savingsVsNextBestCents": "800",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "30 km at 86 days: Flex 80 (266 + 6*13 = 344 EUR) < Flex 120 (352 EUR) -> Flex 80 wins by 8 EUR"
+      ]
+    },
+    {
+      "id": "BE-FLX-08-OVER-80-CROSSOVER-AT-87D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "30km-Flex80-vs-Flex120-87d"
+      ],
+      "input": {
+        "routeMode": "30km",
+        "standardAnnualCents": "1456,00",
+        "singleReturnCents": "13,00",
+        "employerShareBps": "7048",
+        "commuteDaysPerYear": "87"
+      },
+      "expected": {
+        "extraDaysOver80": "7",
+        "flex80TotalNetCents": "35700",
+        "flex120TotalNetCents": "35200",
+        "minNetCents": "35200",
+        "savingsVsNextBestCents": "500",
+        "bestOptionCode": "3"
+      },
+      "derivation": [
+        "30 km at 87 days: Flex 80 (266 + 7*13 = 357 EUR) > Flex 120 (352 EUR) -> Flex 120 wins by 5 EUR"
+      ]
+    },
+    {
+      "id": "BE-FLX-09-OVER-120-CROSSOVER-BEFORE-125D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "30km-Flex120-vs-Standard-125d"
+      ],
+      "input": {
+        "routeMode": "30km",
+        "standardAnnualCents": "1456,00",
+        "singleReturnCents": "13,00",
+        "employerShareBps": "7048",
+        "commuteDaysPerYear": "125"
+      },
+      "expected": {
+        "extraDaysOver120": "5",
+        "flex120TotalNetCents": "41700",
+        "standardNetCents": "43000",
+        "minNetCents": "41700",
+        "savingsVsNextBestCents": "1300",
+        "bestOptionCode": "3"
+      },
+      "derivation": [
+        "30 km at 125 days: Flex 120 (352 + 5*13 = 417 EUR) < Standard (430 EUR) -> Flex 120 wins by 13 EUR"
+      ]
+    },
+    {
+      "id": "BE-FLX-10-OVER-120-CROSSOVER-AT-126D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "30km-Flex120-vs-Standard-126d-Tie"
+      ],
+      "input": {
+        "routeMode": "30km",
+        "standardAnnualCents": "1456,00",
+        "singleReturnCents": "13,00",
+        "employerShareBps": "7048",
+        "commuteDaysPerYear": "126"
+      },
+      "expected": {
+        "extraDaysOver120": "6",
+        "flex120TotalNetCents": "43000",
+        "standardNetCents": "43000",
+        "minNetCents": "43000",
+        "savingsVsNextBestCents": "0",
+        "bestOptionCode": "4"
+      },
+      "derivation": [
+        "30 km at 126 days: Flex 120 (352 + 6*13 = 430 EUR) === Standard (430 EUR) -> exact tie; tie-breaker picks unlimited Standard Annual (code 4)"
+      ]
+    },
+    {
+      "id": "BE-FLX-11-BREAKEVEN-SINGLE-VS-FLEX80-20D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "30km-Single-vs-Flex80-20d"
+      ],
+      "input": {
+        "routeMode": "30km",
+        "standardAnnualCents": "1456,00",
+        "singleReturnCents": "13,00",
+        "employerShareBps": "7048",
+        "commuteDaysPerYear": "20"
+      },
+      "expected": {
+        "singleTicketsTotalCents": "26000",
+        "flex80TotalNetCents": "26600",
+        "minNetCents": "26000",
+        "savingsVsNextBestCents": "600",
+        "breakEvenFlex80VsSingle": "21",
+        "bestOptionCode": "1"
+      },
+      "derivation": [
+        "30 km at 20 days: Single Return (260 EUR) < Flex 80 (266 EUR) -> Single wins by 6 EUR"
+      ]
+    },
+    {
+      "id": "BE-FLX-12-BREAKEVEN-SINGLE-VS-FLEX80-21D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "30km-Single-vs-Flex80-21d"
+      ],
+      "input": {
+        "routeMode": "30km",
+        "standardAnnualCents": "1456,00",
+        "singleReturnCents": "13,00",
+        "employerShareBps": "7048",
+        "commuteDaysPerYear": "21"
+      },
+      "expected": {
+        "singleTicketsTotalCents": "27300",
+        "flex80TotalNetCents": "26600",
+        "minNetCents": "26600",
+        "savingsVsNextBestCents": "700",
+        "breakEvenFlex80VsSingle": "21",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "30 km at 21 days: Single Return (273 EUR) > Flex 80 (266 EUR) -> Flex 80 wins by 7 EUR"
+      ]
+    },
+    {
+      "id": "BE-FLX-13-CUSTOM-ROUTE-80PCT-90D",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "Custom-Route-Indicative-62-82-80pct-Employer"
+      ],
+      "input": {
+        "routeMode": "custom",
+        "standardAnnualCents": "1800,00",
+        "singleReturnCents": "15,00",
+        "employerShareBps": "8000",
+        "commuteDaysPerYear": "90"
+      },
+      "expected": {
+        "standardAnnualGrossCents": "180000",
+        "standardEmployerCents": "144000",
+        "standardNetCents": "36000",
+        "flex80GrossCents": "111600",
+        "flex80PassNetCents": "22320",
+        "extraDaysOver80": "10",
+        "flex80TotalNetCents": "37320",
+        "flex120GrossCents": "147600",
+        "flex120TotalNetCents": "29520",
+        "singleTicketsTotalCents": "135000",
+        "minNetCents": "29520",
+        "savingsVsNextBestCents": "6480",
+        "breakEvenFlex80VsSingle": "15",
+        "breakEvenStandardVsSingle": "24",
+        "bestOptionCode": "3"
+      },
+      "derivation": [
+        "Custom route 1800 EUR annual, 15 EUR return, 80% employer: Flex 120 (295.20 EUR) beats Standard (360 EUR) by 64.80 EUR"
+      ]
+    },
+    {
+      "id": "BE-FLX-14-UNREACHABLE-FLEX80-BREAKEVEN",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "be-sncb-2026",
+      "sourceRefs": [
+        "P1-03-Unreachable-Flex80-BreakEven-Over-80d"
+      ],
+      "input": {
+        "routeMode": "custom",
+        "standardAnnualCents": "2000,00",
+        "singleReturnCents": "10,00",
+        "employerShareBps": "0",
+        "commuteDaysPerYear": "80"
+      },
+      "expected": {
+        "standardNetCents": "200000",
+        "flex80GrossCents": "124000",
+        "flex80TotalNetCents": "124000",
+        "flex120GrossCents": "164000",
+        "flex120TotalNetCents": "164000",
+        "singleTicketsTotalCents": "80000",
+        "minNetCents": "80000",
+        "savingsVsNextBestCents": "44000",
+        "breakEvenFlex80VsSingle": "-1",
+        "breakEvenStandardVsSingle": "200",
+        "bestOptionCode": "1"
+      },
+      "derivation": [
+        "Custom 2000 EUR annual, 10 EUR return, 0% subsidy: Flex 80 gross = 1240 EUR > 80 * 10 EUR (800 EUR) -> raw break-even 124 > 80 -> unreachable (-1)"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "BE-FLX-AMOUNT-001: Exact EUR cents parser (1.00..10000.00 EUR) accepting comma decimals and rejecting grouping spaces/dots, sub-cent precision, and negatives",
+      "digits": 2,
+      "decimal": ",",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "max": "1000000",
+      "grouped": [
+        "1 456,00",
+        null
+      ],
+      "extra": [
+        [
+          "1456,00",
+          145600
+        ],
+        [
+          "2042,00",
+          204200
+        ],
+        [
+          "13,00",
+          1300
+        ],
+        [
+          "13,005",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "standardAnnualField": {
+        "basis": "BE-FLX-FIELD-STD-001: standardAnnualCents accepts 1,00..10000,00 EUR and retracts standardNetCents on empty, negative, <1,00, sub-cent, or >10000,00",
+        "field": "standardAnnualCents",
+        "outputId": "standardNetCents",
+        "valid": [
+          "1456,00",
+          43000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0,99",
+            null
+          ],
+          [
+            "-50",
+            null
+          ],
+          [
+            "1456,005",
+            null
+          ],
+          [
+            "10000,01",
+            null
+          ],
+          [
+            "2042,00",
+            43000
+          ]
+        ]
+      },
+      "singleReturnField": {
+        "basis": "BE-FLX-FIELD-RET-001: singleReturnCents accepts 1,00..500,00 EUR and retracts singleTicketsTotalCents on empty, <1,00, sub-cent, or >500,00",
+        "field": "singleReturnCents",
+        "outputId": "singleTicketsTotalCents",
+        "valid": [
+          "13,00",
+          101400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0,50",
+            null
+          ],
+          [
+            "13,005",
+            null
+          ],
+          [
+            "500,01",
+            null
+          ],
+          [
+            "19,80",
+            101400
+          ]
+        ]
+      },
+      "commuteDaysField": {
+        "basis": "BE-FLX-FIELD-DAYS-001: commuteDaysPerYear accepts 0..260 and retracts singleTicketsTotalCents on empty, negative, fractional, or >260",
+        "field": "commuteDaysPerYear",
+        "outputId": "singleTicketsTotalCents",
+        "valid": [
+          "78",
+          101400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "78,5",
+            null
+          ],
+          [
+            "261",
+            null
+          ],
+          [
+            "0",
+            0
+          ],
+          [
+            "260",
+            338000
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "singleToFlex80Crossover": {
+        "basis": "BE-FLX-BOUNDARY-SINGLE-FLEX80: Official 30 km CCT 19/9 flips from Single Return (20d) to Flex 80 (21d)",
+        "field": "commuteDaysPerYear",
+        "outputId": "bestOptionCode",
+        "before": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "7048",
+            "commuteDaysPerYear": "20"
+          },
+          1
+        ],
+        "at": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "7048",
+            "commuteDaysPerYear": "21"
+          },
+          2
+        ],
+        "after": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "7048",
+            "commuteDaysPerYear": "22"
+          },
+          2
+        ]
+      },
+      "flex80ToFlex120Crossover": {
+        "basis": "BE-FLX-BOUNDARY-FLEX80-FLEX120: Official 30 km CCT 19/9 flips from Flex 80 + extra returns (86d) to Flex 120 (87d)",
+        "field": "commuteDaysPerYear",
+        "outputId": "bestOptionCode",
+        "before": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "7048",
+            "commuteDaysPerYear": "86"
+          },
+          2
+        ],
+        "at": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "7048",
+            "commuteDaysPerYear": "87"
+          },
+          3
+        ],
+        "after": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "7048",
+            "commuteDaysPerYear": "88"
+          },
+          3
+        ]
+      },
+      "flex120ToStandardCrossover": {
+        "basis": "BE-FLX-BOUNDARY-FLEX120-STD: Official 30 km CCT 19/9 flips from Flex 120 + extra returns (125d) to Standard Annual (126d exact tie)",
+        "field": "commuteDaysPerYear",
+        "outputId": "bestOptionCode",
+        "before": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "7048",
+            "commuteDaysPerYear": "125"
+          },
+          3
+        ],
+        "at": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "7048",
+            "commuteDaysPerYear": "126"
+          },
+          4
+        ],
+        "after": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "7048",
+            "commuteDaysPerYear": "127"
+          },
+          4
+        ]
+      },
+      "freelanceSingleToFlex80Crossover": {
+        "basis": "BE-FLX-BOUNDARY-FREELANCE: Official 30 km 0% subsidy flips from Single Return (69d) to Flex 80 (70d)",
+        "field": "commuteDaysPerYear",
+        "outputId": "bestOptionCode",
+        "before": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "0",
+            "commuteDaysPerYear": "69"
+          },
+          1
+        ],
+        "at": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "0",
+            "commuteDaysPerYear": "70"
+          },
+          2
+        ],
+        "after": [
+          {
+            "routeMode": "30km",
+            "standardAnnualCents": "1456,00",
+            "singleReturnCents": "13,00",
+            "employerShareBps": "0",
+            "commuteDaysPerYear": "71"
+          },
+          2
+        ]
+      }
+    }
+  }
+}

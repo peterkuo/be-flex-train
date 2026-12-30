@@ -1,45 +1,19 @@
-# be-flex-train
+# be-flex-train — Belgium SNCB/NMBS Flex Season Ticket 2026 Calculator
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+100% offline-capable calculator comparing Belgium **SNCB/NMBS 2026** (2nd class, Adult peak return without Train+) annual net out-of-pocket costs across:
+- **Flex Season Ticket 80 Days/Year** (exact 2026-02-01 SNCB table for 30/50/120 km; ~62% indicative approximation for custom routes)
+- **Flex Season Ticket 120 Days/Year** (exact 2026-02-01 SNCB table for 30/50/120 km; ~82% indicative approximation for custom routes)
+- **Standard Annual Season Ticket** (unlimited travel on a fixed route)
+- **Single Return Tickets** (Adult full-fare peak returns without Train+, assumed unsubsidized)
 
-## Page views
+### Official 2026-02-01 SNCB & CNT CCT 19/9 Tables Built In
+- **30 km**: Standard Annual €1,456 (CCT 19/9 €1,026), Flex 80 €902 (CCT €636), Flex 120 €1,194 (CCT €842), Return €13.00.
+- **50 km**: Standard Annual €2,042 (CCT 19/9 €1,440), Flex 80 €1,266 (CCT €893), Flex 120 €1,674 (CCT €1,181), Return €19.80.
+- **120 km (cap from 116 km)**: Standard Annual €3,461 (CCT 19/9 €2,441), Flex 80 €2,146 (CCT €1,513), Flex 120 €2,838 (CCT €2,002), Return €42.60.
+- **Subsidy Tiers**: `0%` Freelance, exact **CCT 19/9 / CAO 19/9** statutory table (70.48% indicative average on custom routes), `80%` Employer / enhanced sector CLA, and `100% (80/20 Third-Party Payer)` (80% employer + 20% Federal State = €0.00 net; standard third-party payer agreements without the 80/20 federal top-up are not automatically free).
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/be-flex-train/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
-
-## Updates and offline use
-
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
-
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
-
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
-
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
-
-## Development
-
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
-
-```sh
-node tools/prepare-preview.mjs
-node --test tools/verify.mjs
-node tools/preview.mjs
-```
-
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
-
-## Author and license
-
-I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
-
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+### Modeling Assumptions & Tax Note
+- Adding full-price single return tickets above 80/120 Flex days is a modeling assumption (SNCB Flex rules also allow purchasing a new Flex season ticket once quota is exhausted).
+- Single return tickets are assumed unsubsidized (check your sector/company CLA for any single-ticket reimbursement).
+- Employer public-transit commute reimbursement is generally tax-exempt under standard flat-rate professional expenses (`frais professionnels forfaitaires` / `forfaitaire beroepskosten`), subject to Belgian tax filing conditions.
+- Trilingual Belgium UI: **Français / Nederlands / English** (`[fr, nl, en]`, `data-region="BE"`), exact `BigInt` euro-cent arithmetic (`HALF_UP` / `CEIL`), default-deny Share privacy, MIT © 2026 TaiOne.

@@ -37,7 +37,7 @@
       open.rel = 'noopener noreferrer';
       const download = make('a',words.savePast);
       download.href = path;
-      download.download = 'be-flex-train-'+version+'.html';
+      download.download = 'fr-navigo-'+version+'.html';
       for (const link of [open,download]) link.setAttribute('aria-label',link.textContent+' '+version);
       const actions = document.createElement('span');
       actions.append(open,download);
