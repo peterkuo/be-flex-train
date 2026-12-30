@@ -833,6 +833,27 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
   }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   @page { size: A4 portrait; margin: 12mm 14mm; }
   [hidden] { display: none !important; }
@@ -953,7 +974,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
           <p class="statutory-bar" data-text="formulaRuleBar">Centimes BigInt exacts (HALF_UP / CEIL) · Tarifs SNCB &amp; CNT CCT 19/9 du 01/02/2026</p>
           <div class="trace-meta">
             <span data-text="traceLabel">Barème actif :</span>
-            <code id="traceRuleVal" dir="ltr">be-sncb-2026 (30km) · 2026-12-30</code>
+            <code id="traceRuleVal" dir="ltr">be-sncb-2026 (30km) · 2027-01-01</code>
           </div>
 
           <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
@@ -1128,7 +1149,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" hidden data-text="undo">Annuler</button>
   </div>
 <script>
-﻿const RELEASE = 'v002';
+﻿const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -1239,7 +1260,7 @@ const messages = {
     "copyManualHint": "Sélectionnez et copiez la comparaison SNCB/NMBS :",
     "sharePublicText": "Calculateur SNCB/NMBS Flex 80/120 vs Abonnement Standard & Billets A/R 2026 (Belgique) — 100% hors ligne avec barèmes officiels SNCB & CNT CCT 19/9 du 01/02/2026.",
     "summaryTemplate": "Comparaison SNCB/NMBS 2026 ({days} j/an, prise en charge {pct}) : {winner} (économie {savings}/an vs l'option suivante) | Flex 80 : {flex80} | Flex 120 : {flex120} | Standard Annuel : {standard} | Billets A/R : {single} | Seuil Flex 80 : {beFlex80}.",
-    "disclaimerShort": "Estimation locale indicative (adulte 2e classe pointe, sans Train+) — non officielle SNCB/NMBS. Barèmes officiels exacts du 01/02/2026 pour 30/50/120 km (plafond dès 116 km) ; ratios 62%/82% et 70,48% indicatifs en trajet personnalisé. Hypothèse : billets A/R non subsidiés au-delà du quota Flex (rachat d'un Flex possible ; vérifiez votre CCT). L'intervention employeur transports en commun est généralement exonérée d'impôt en frais professionnels forfaitaires.",
+    "disclaimerShort": "Estimation locale indicative (adulte 2e classe pointe, sans Train+) — non officielle SNCB/NMBS. Barèmes officiels exacts du 01/02/2026 pour 30/50/120 km (plafond abaissé de 150 km à 120 km) ; ratios 62%/82% et 70,48% indicatifs en trajet personnalisé. Hypothèse : billets A/R non subsidiés au-delà du quota Flex (rachat d'un Flex possible ; vérifiez votre CCT). L'intervention employeur transports en commun est généralement exonérée d'impôt en frais professionnels forfaitaires.",
     "csvColItem": "Poste",
     "csvColValue": "Valeur",
     "csvColUnit": "Unité",
@@ -1256,7 +1277,7 @@ const messages = {
     "csvSavingsNext": "Économie vs option suivante",
     "csvBreakEvenFlex80": "Seuil Flex 80 vs Billets A/R",
     "rulesHeading": "Barèmes SNCB/NMBS & CNT CCT 19/9 (01/02/2026)",
-    "rulesBody": "Tarifs officiels 2e classe adulte pointe (sans Train+) au 01/02/2026 (+2,60%, plafond 120 km dès 116 km) : 30 km = Standard 1 456 € (CCT 1 026 €), Flex 80 = 902 € (CCT 636 €), Flex 120 = 1 194 € (CCT 842 €), A/R = 13,00 € ; 50 km = Standard 2 042 € (CCT 1 440 €), Flex 80 = 1 266 € (CCT 893 €), Flex 120 = 1 674 € (CCT 1 181 €), A/R = 19,80 € ; 120 km max = Standard 3 461 € (CCT 2 441 €), Flex 80 = 2 146 € (CCT 1 513 €), Flex 120 = 2 838 € (CCT 2 002 €), A/R = 42,60 €. En convention Tiers-Payant 80/20 éligible (80% employeur + 20% État fédéral), le reste à charge est de 0 € (un accord tiers-payant sans complément fédéral 80/20 n'est pas automatiquement gratuit).",
+    "rulesBody": "Tarifs officiels 2e classe adulte pointe (sans Train+) au 01/02/2026 (+2,60%, plafond abaissé de 150 km à 120 km) : 30 km = Standard 1 456 € (CCT 1 026 €), Flex 80 = 902 € (CCT 636 €), Flex 120 = 1 194 € (CCT 842 €), A/R = 13,00 € ; 50 km = Standard 2 042 € (CCT 1 440 €), Flex 80 = 1 266 € (CCT 893 €), Flex 120 = 1 674 € (CCT 1 181 €), A/R = 19,80 € ; 120 km max = Standard 3 461 € (CCT 2 441 €), Flex 80 = 2 146 € (CCT 1 513 €), Flex 120 = 2 838 € (CCT 2 002 €), A/R = 42,60 €. En convention Tiers-Payant 80/20 éligible (80% employeur + 20% État fédéral), le reste à charge est de 0 € (un accord tiers-payant sans complément fédéral 80/20 n'est pas automatiquement gratuit).",
     "scopeHeading": "Périmètre, Hypothèses & Fiscalité",
     "scopeBody": "Compare l'Abonnement Standard Annuel, Flex 80, Flex 120 et les Billets A/R adulte pointe (sans Train+) sur liaison fixe belge. Hypothèse de modélisation : les jours excédant 80/120 ajoutent des billets A/R plein tarif supposés non subsidiés (les règles Flex permettent aussi d'acheter un nouveau Flex ; vérifiez votre CCT pour les billets unitaires). Exclut Flex mensuels 6/10, 1re classe, STIB/TEC/De Lijn et parkings. Fiscalité : l'intervention employeur transports en commun est généralement exonérée d'impôt sous le régime des frais professionnels forfaitaires.",
     "disclaimerHeading": "Mentions légales & Confidentialité locale",
@@ -1392,7 +1413,7 @@ const messages = {
     "copyManualHint": "Selecteer en kopieer de NMBS-vergelijking:",
     "sharePublicText": "NMBS/SNCB Flex 80/120 vs Standard Abonnement 2026 calculator (België) — 100% offline met officiële NMBS- & NAR CAO 19/9-tabellen (01/02/2026).",
     "summaryTemplate": "NMBS/SNCB 2026 vergelijking ({days} d/jaar, tussenkomst {pct}): {winner} (besparing {savings}/jaar t.o.v. het volgende alternatief) | Flex 80: {flex80} | Flex 120: {flex120} | Standard Jaar: {standard} | Losse H/T: {single} | Omslagpunt Flex 80: {beFlex80}.",
-    "disclaimerShort": "Lokale indicatieve berekening (volwassene 2e klas spits, zonder Train+) — niet officieel van NMBS/SNCB. Exacte officiële tabellen per 01/02/2026 voor 30/50/120 km (plafond vanaf 116 km); 62%/82% en 70,48% indicatief voor eigen traject. Aanname: ongesubsidieerde H/T-tickets boven Flex-quotum (nieuw Flex kopen kan ook; check uw CAO). Werkgeversbijdrage openbaar vervoer is doorgaans belastingvrij bij forfaitaire beroepskosten.",
+    "disclaimerShort": "Lokale indicatieve berekening (volwassene 2e klas spits, zonder Train+) — niet officieel van NMBS/SNCB. Exacte officiële tabellen per 01/02/2026 voor 30/50/120 km (plafond verlaagd van 150 km naar 120 km); 62%/82% en 70,48% indicatief voor eigen traject. Aanname: ongesubsidieerde H/T-tickets boven Flex-quotum (nieuw Flex kopen kan ook; check uw CAO). Werkgeversbijdrage openbaar vervoer is doorgaans belastingvrij bij forfaitaire beroepskosten.",
     "csvColItem": "Post",
     "csvColValue": "Waarde",
     "csvColUnit": "Eenheid",
@@ -1409,7 +1430,7 @@ const messages = {
     "csvSavingsNext": "Besparing vs volgende alternatief",
     "csvBreakEvenFlex80": "Omslagpunt Flex 80 vs H/T",
     "rulesHeading": "NMBS/SNCB- & NAR CAO 19/9-tabellen (01/02/2026)",
-    "rulesBody": "Officiële tarieven 2e klas volwassen spits (zonder Train+) per 01/02/2026 (+2,60%, plafond 120 km vanaf 116 km): 30 km = Standard € 1.456 (CAO € 1.026), Flex 80 = € 902 (CAO € 636), Flex 120 = € 1.194 (CAO € 842), H/T = € 13,00; 50 km = Standard € 2.042 (CAO € 1.440), Flex 80 = € 1.266 (CAO € 893), Flex 120 = € 1.674 (CAO € 1.181), H/T = € 19,80; 120 km max = Standard € 3.461 (CAO € 2.441), Flex 80 = € 2.146 (CAO € 1.513), Flex 120 = € 2.838 (CAO € 2.002), H/T = € 42,60. Met een 80/20-derdebetalersregeling (80% werkgever + 20% staat) betaalt u € 0 (een derdebetalersovereenkomst zonder 80/20-overheidstoeslag is niet automatisch gratis).",
+    "rulesBody": "Officiële tarieven 2e klas volwassen spits (zonder Train+) per 01/02/2026 (+2,60%, plafond verlaagd van 150 km naar 120 km): 30 km = Standard € 1.456 (CAO € 1.026), Flex 80 = € 902 (CAO € 636), Flex 120 = € 1.194 (CAO € 842), H/T = € 13,00; 50 km = Standard € 2.042 (CAO € 1.440), Flex 80 = € 1.266 (CAO € 893), Flex 120 = € 1.674 (CAO € 1.181), H/T = € 19,80; 120 km max = Standard € 3.461 (CAO € 2.441), Flex 80 = € 2.146 (CAO € 1.513), Flex 120 = € 2.838 (CAO € 2.002), H/T = € 42,60. Met een 80/20-derdebetalersregeling (80% werkgever + 20% staat) betaalt u € 0 (een derdebetalersovereenkomst zonder 80/20-overheidstoeslag is niet automatisch gratis).",
     "scopeHeading": "Bereik, Aannames & Fiscaliteit",
     "scopeBody": "Vergelijkt Standard Jaar, Flex 80, Flex 120 en losse H/T-tickets volwassen spits (zonder Train+) op een vast Belgisch traject. Modelaanname: dagen boven 80/120 tellen volle, ongesubsidieerde H/T-tickets mee (een nieuw Flex kopen na uitputting kan ook; check uw CAO voor losse tickets). Exclusief maandelijkse Flex 6/10, 1e klas, De Lijn/MIVB/TEC en parking. Fiscaliteit: werkgeversvergoeding voor openbaar vervoer is doorgaans belastingvrij onder forfaitaire beroepskosten.",
     "disclaimerHeading": "Juridische kennisgeving & Lokale privacy",
@@ -1545,7 +1566,7 @@ const messages = {
     "copyManualHint": "Select and copy the SNCB/NMBS comparison:",
     "sharePublicText": "Belgium SNCB/NMBS 2026 Flex 80/120 vs Standard Annual & Single Return Calculator — 100% offline with official 01/02/2026 SNCB & CNT CCT 19/9 tables.",
     "summaryTemplate": "Belgium SNCB/NMBS 2026 comparison ({days} d/yr, subsidy {pct}): {winner} (saves {savings}/yr vs the next-best option) | Flex 80: {flex80} | Flex 120: {flex120} | Standard Annual: {standard} | Single Returns: {single} | Flex 80 break-even: {beFlex80}.",
-    "disclaimerShort": "Local indicative estimate (Adult 2nd-class peak returns without Train+) — not affiliated with SNCB/NMBS. Uses exact 01/02/2026 SNCB & CNT CCT 19/9 tables for 30/50/120 km (capped from 116 km); 62%/82% & 70.48% are indicative approximations for custom routes. Modeling assumption: unsubsidized single returns above Flex quota (buying a new Flex is also possible; check your CLA). Employer public-transit reimbursement is generally tax-exempt under standard flat-rate professional expenses.",
+    "disclaimerShort": "Local indicative estimate (Adult 2nd-class peak returns without Train+) — not affiliated with SNCB/NMBS. Uses exact 01/02/2026 SNCB & CNT CCT 19/9 tables for 30/50/120 km (cap lowered from 150 km to 120 km); 62%/82% & 70.48% are indicative approximations for custom routes. Modeling assumption: unsubsidized single returns above Flex quota (buying a new Flex is also possible; check your CLA). Employer public-transit reimbursement is generally tax-exempt under standard flat-rate professional expenses.",
     "csvColItem": "Item",
     "csvColValue": "Value",
     "csvColUnit": "Unit",
@@ -1562,7 +1583,7 @@ const messages = {
     "csvSavingsNext": "Savings vs Next-Best Option",
     "csvBreakEvenFlex80": "Flex 80 vs Single Return Break-Even",
     "rulesHeading": "2026-02-01 SNCB/NMBS & CNT CCT 19/9 Tables",
-    "rulesBody": "Official 2nd-class Adult peak fares (without Train+) effective 01/02/2026 (+2.60%, capped at 120 km from 116 km): 30 km = Standard €1,456 (CCT €1,026), Flex 80 = €902 (CCT €636), Flex 120 = €1,194 (CCT €842), Return = €13.00; 50 km = Standard €2,042 (CCT €1,440), Flex 80 = €1,266 (CCT €893), Flex 120 = €1,674 (CCT €1,181), Return = €19.80; 120 km cap = Standard €3,461 (CCT €2,441), Flex 80 = €2,146 (CCT €1,513), Flex 120 = €2,838 (CCT €2,002), Return = €42.60. Under a qualifying 80/20 Third-Party Payer agreement (80% employer + 20% Federal State), employee net cost is €0 (standard third-party payer agreements without the 80/20 federal top-up are not automatically free).",
+    "rulesBody": "Official 2nd-class Adult peak fares (without Train+) effective 01/02/2026 (+2.60%, cap lowered from 150 km to 120 km): 30 km = Standard €1,456 (CCT €1,026), Flex 80 = €902 (CCT €636), Flex 120 = €1,194 (CCT €842), Return = €13.00; 50 km = Standard €2,042 (CCT €1,440), Flex 80 = €1,266 (CCT €893), Flex 120 = €1,674 (CCT €1,181), Return = €19.80; 120 km cap = Standard €3,461 (CCT €2,441), Flex 80 = €2,146 (CCT €1,513), Flex 120 = €2,838 (CCT €2,002), Return = €42.60. Under a qualifying 80/20 Third-Party Payer agreement (80% employer + 20% Federal State), employee net cost is €0 (standard third-party payer agreements without the 80/20 federal top-up are not automatically free).",
     "scopeHeading": "Scope, Assumptions & Tax Note",
     "scopeBody": "Compares 2nd-class Adult peak Standard Annual, Flex 80, Flex 120, and Single Return tickets (without Train+) on a fixed Belgian rail route. Modeling assumption: over-quota days above 80/120 add full-price single returns assumed unsubsidized (SNCB rules also allow purchasing a new Flex once exhausted; check your sector/company CLA for single-ticket reimbursement). Excludes monthly Flex 6/10, 1st class, STIB/TEC/De Lijn add-ons, and station parking. Tax note: employer public-transit commute reimbursement is generally tax-exempt under standard flat-rate professional expenses, subject to Belgian tax filing conditions.",
     "disclaimerHeading": "Legal Notice & Local Privacy",
@@ -2176,6 +2197,233 @@ function checkLawReviewDue(lawMeta, now = new Date()) {
     due: todayParsed.value.dayIndex > dueParsed.value.dayIndex,
     localDate: localIso
   };
+}
+
+  // --- [guardrails] ---
+// calculator-kit v1.1 Shared Engineering Guardrails.
+// Hoisted once into the mother runtime so every app inherits identical protection against:
+// - non-plain objects, Symbol keys, non-enumerable own keys, unknown keys, explicit undefined
+// - malformed URL hashes (leading '?', empty segments '#k=1&&', bare fragments, duplicates, bad encoding)
+// - conflicting input.evaluationDate vs options.evaluationDate
+// - float precision loss at Number.MAX_SAFE_INTEGER in minor-unit currency formatters
+// - float-imprecise toFixed() rounding on major-unit inputs (exact decimal BigInt HALF_UP)
+function assertPlainObjectKeys(obj, allowedKeys, {
+  allowUndefinedValues = false,
+  rejectAccessors = false,
+  label = 'input'
+} = {}) {
+  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) {
+    throw new TypeError(`${label} must be a plain object`);
+  }
+  const proto = Object.getPrototypeOf(obj);
+  if (proto !== Object.prototype && proto !== null) {
+    throw new TypeError(`${label} must be a plain object`);
+  }
+  const allowed = allowedKeys instanceof Set ? allowedKeys : new Set(allowedKeys || []);
+  for (const key of Reflect.ownKeys(obj)) {
+    if (typeof key === 'symbol') {
+      throw new TypeError(`${label} cannot contain Symbol keys`);
+    }
+    if (!Object.prototype.propertyIsEnumerable.call(obj, key)) {
+      throw new TypeError(`${label} cannot contain non-enumerable key "${key}"`);
+    }
+    if (!allowed.has(key)) {
+      throw new TypeError(`Unknown key "${key}" in ${label}`);
+    }
+    if (rejectAccessors) {
+      const desc = Object.getOwnPropertyDescriptor(obj, key);
+      if (desc && (typeof desc.get === 'function' || typeof desc.set === 'function')) {
+        throw new TypeError(`${label} key "${key}" cannot be an accessor property`);
+      }
+    }
+    if (!allowUndefinedValues && obj[key] === undefined) {
+      throw new TypeError(`${label} key "${key}" cannot be explicitly undefined`);
+    }
+  }
+  return true;
+}
+function parseStrictScenarioHash(rawHash, allowedKeys) {
+  if (rawHash === undefined || rawHash === null) {
+    return { status: 'empty', params: Object.create(null), reason: null };
+  }
+  if (typeof rawHash !== 'string') {
+    return { status: 'invalid', params: null, reason: 'hash-not-string' };
+  }
+  const stripped = rawHash.startsWith('#') ? rawHash.slice(1) : rawHash;
+  if (stripped === '') {
+    return { status: 'empty', params: Object.create(null), reason: null };
+  }
+  if (stripped.startsWith('?')) {
+    return { status: 'invalid', params: null, reason: 'leading-question-mark' };
+  }
+
+  const allowed = allowedKeys instanceof Set ? allowedKeys : new Set(allowedKeys || []);
+  const segments = stripped.split('&');
+  const params = Object.create(null);
+
+  for (const seg of segments) {
+    if (seg === '') {
+      return { status: 'invalid', params: null, reason: 'empty-hash-segment' };
+    }
+    const eqIdx = seg.indexOf('=');
+    if (eqIdx <= 0) {
+      return { status: 'invalid', params: null, reason: 'missing-equals-or-key' };
+    }
+    const rawKey = seg.slice(0, eqIdx);
+    const rawVal = seg.slice(eqIdx + 1);
+    let key;
+    let val;
+    try {
+      key = decodeURIComponent(rawKey.replace(/\+/g, ' '));
+      val = decodeURIComponent(rawVal.replace(/\+/g, ' '));
+    } catch {
+      return { status: 'invalid', params: null, reason: 'malformed-percent-encoding' };
+    }
+    if (!allowed.has(key)) {
+      return { status: 'invalid', params: null, reason: `unknown-hash-key:${key}` };
+    }
+    if (Object.prototype.hasOwnProperty.call(params, key)) {
+      return { status: 'invalid', params: null, reason: `duplicate-hash-key:${key}` };
+    }
+    params[key] = val;
+  }
+
+  return { status: 'valid', params, reason: null };
+}
+function resolveEvaluationDateStrict(inputDate, optionsDate, fallbackDate) {
+  const hasIn = inputDate !== undefined;
+  const hasOpt = optionsDate !== undefined;
+
+  if (hasIn && typeof inputDate !== 'string') {
+    return { ok: false, date: null, reason: 'invalid-input-evaluation-date' };
+  }
+  if (hasOpt && typeof optionsDate !== 'string') {
+    return { ok: false, date: null, reason: 'invalid-options-evaluation-date' };
+  }
+
+  const inTrim = hasIn ? inputDate.trim() : null;
+  const optTrim = hasOpt ? optionsDate.trim() : null;
+
+  if (hasIn && hasOpt && inTrim !== optTrim) {
+    return { ok: false, date: null, reason: 'conflicting-evaluation-dates' };
+  }
+
+  const chosen = hasOpt ? optTrim : (hasIn ? inTrim : fallbackDate);
+  const parsed = parseStrictIsoDate(chosen);
+  if (parsed.status !== 'ok') {
+    return { ok: false, date: null, reason: parsed.reason || 'invalid-evaluation-date' };
+  }
+  return { ok: true, date: parsed.value.iso, reason: null };
+}
+
+function groupDigitsStandard(intStr, sep) {
+  if (!sep || intStr.length <= 3) return intStr;
+  let out = '';
+  let count = 0;
+  for (let i = intStr.length - 1; i >= 0; i--) {
+    if (count > 0 && count % 3 === 0) out = sep + out;
+    out = intStr[i] + out;
+    count += 1;
+  }
+  return out;
+}
+
+function groupDigitsIndian(intStr, sep) {
+  if (!sep || intStr.length <= 3) return intStr;
+  const last3 = intStr.slice(-3);
+  const head = intStr.slice(0, -3);
+  let out = '';
+  let count = 0;
+  for (let i = head.length - 1; i >= 0; i--) {
+    if (count > 0 && count % 2 === 0) out = sep + out;
+    out = head[i] + out;
+    count += 1;
+  }
+  return out + sep + last3;
+}
+function formatMinorCurrencyBigInt(minor, {
+  digits = 2,
+  decimal = '.',
+  group = ',',
+  symbol = '',
+  symbolPosition = 'prefix',
+  space = '',
+  indianGrouping = false,
+  signed = false
+} = {}) {
+  if (!Number.isInteger(digits) || digits < 0 || digits > 6) {
+    throw new RangeError(`Unsupported digits: ${digits}`);
+  }
+  let bigVal;
+  if (typeof minor === 'bigint') {
+    bigVal = minor;
+  } else if (typeof minor === 'number') {
+    if (!Number.isSafeInteger(minor)) {
+      throw new RangeError('Numeric minor amount must be a safe integer or BigInt');
+    }
+    bigVal = BigInt(minor);
+  } else if (typeof minor === 'string' && /^-?\d+$/.test(minor.trim())) {
+    bigVal = BigInt(minor.trim());
+  } else {
+    throw new TypeError('Minor amount must be a BigInt, safe integer, or integer string');
+  }
+
+  const neg = bigVal < 0n;
+  const abs = neg ? -bigVal : bigVal;
+  const scale = 10n ** BigInt(digits);
+  const wholeStr = (abs / scale).toString();
+  const grouped = indianGrouping
+    ? groupDigitsIndian(wholeStr, group)
+    : groupDigitsStandard(wholeStr, group);
+  const fracStr = digits > 0
+    ? decimal + (abs % scale).toString().padStart(digits, '0')
+    : '';
+  const numBody = grouped + fracStr;
+  const signPrefix = neg ? '−' : (signed && abs > 0n ? '+' : '');
+
+  if (!symbol) return signPrefix + numBody;
+  if (symbolPosition === 'suffix') {
+    return signPrefix + numBody + space + symbol;
+  }
+  return signPrefix + symbol + space + numBody;
+}
+function roundMajorNumberToMinorBigInt(n, digits = 2, mode = 'HALF_UP') {
+  if (!ROUNDING_MODES.includes(mode)) {
+    throw new RangeError(`Unknown rounding mode: ${mode}`);
+  }
+  if (typeof n !== 'number') {
+    throw new TypeError('Major amount must be a finite number');
+  }
+  if (!Number.isFinite(n)) {
+    throw new RangeError('Major amount must be finite');
+  }
+  if (!Number.isInteger(digits) || digits < 0 || digits > 6) {
+    throw new RangeError(`Unsupported digits: ${digits}`);
+  }
+  if (Math.abs(n) > 1e20) {
+    throw new RangeError('Major amount exceeds supported decimal range');
+  }
+  if (n === 0) return 0n;
+
+  const neg = n < 0;
+  const rawStr = Math.abs(n).toString();
+  const [mantissa, expPart] = rawStr.split(/[eE]/);
+  const exp = expPart ? parseInt(expPart, 10) : 0;
+  const dotIdx = mantissa.indexOf('.');
+  const fracLen = dotIdx === -1 ? 0 : mantissa.length - dotIdx - 1;
+  const allDigits = (dotIdx === -1 ? mantissa : mantissa.slice(0, dotIdx) + mantissa.slice(dotIdx + 1))
+    .replace(/^0+(?=\d)/, '');
+
+  const shift = exp - fracLen + digits;
+  let result;
+  if (shift >= 0) {
+    result = BigInt(allDigits) * (10n ** BigInt(shift));
+  } else {
+    const den = 10n ** BigInt(-shift);
+    const num = BigInt(allDigits) * (neg ? -1n : 1n);
+    return divRoundBigInt(num, den, mode);
+  }
+  return neg && result !== 0n ? -result : result;
 }
 
   // --- [primitives] ---
@@ -4143,7 +4391,7 @@ function validateDescriptor(descriptor, { registeredModules = new Map() } = {}) 
   // --- [engine] ---
 // calculator-kit Deterministic DAG Runtime, L2/L3 Trusted Formula Registry,
 // Structured 10-State Retraction Machine, and Unified OutputSnapshot Builder.
-const ENGINE_VERSION = '1.0.0';
+const ENGINE_VERSION = '1.1.0';
 function createBuiltinFormulaRegistry() {
   const map = new Map();
   const register = mod => {
@@ -7258,6 +7506,11 @@ function mountCalculatorWorkbench(config) {
     nthWorkdayOfMonth,
     selectRuleSetByDate,
     checkLawReviewDue,
+    assertPlainObjectKeys,
+    parseStrictScenarioHash,
+    resolveEvaluationDateStrict,
+    formatMinorCurrencyBigInt,
+    roundMajorNumberToMinorBigInt,
     validateAgainstJsonSchema,
     validateDescriptor,
     parseFieldInput,
@@ -7307,12 +7560,12 @@ function mountCalculatorWorkbench(config) {
     "effectiveFrom": "2026-02-01",
     "effectiveTo": "2027-01-31",
     "reviewDue": "2027-02-01",
-    "authority": "SNCB / NMBS & Conseil national du travail (CCT 19/9 / CAO 19/9)",
+    "authority": "SNCB / NMBS & Conseil national du travail (CCT 19/9 & 19/11 / CAO 19/9 & 19/11)",
     "officialUrl": "https://www.belgiantrain.be/en/tickets-and-railcards/season-tickets/flex-season-ticket",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Europe/Brussels",
     "sources": [
-      "SNCB / NMBS Official 2nd-Class Tariffs effective 1 February 2026 (belgiantrain.be / nmbs.be / sncb.be): +2.60% indexation on season tickets, max chargeable distance capped at 120 km (from 116 km). Exact verified 2nd-class Adult peak tariffs (without Train+): 30 km (Standard Annual €1,456 / Flex 80 €902 / Flex 120 €1,194 / Single Return €13.00), 50 km (Standard Annual €2,042 / Flex 80 €1,266 / Flex 120 €1,674 / Single Return €19.80), 120 km cap (Standard Annual €3,461 / Flex 80 €2,146 / Flex 120 €2,838 / Single Return €42.60).",
+      "SNCB / NMBS Official 2nd-Class Tariffs effective 1 February 2026 (belgiantrain.be / nmbs.be / sncb.be): +2.60% indexation on season tickets, max chargeable distance capped at 120 km (lowered from 150 km). Exact verified 2nd-class Adult peak tariffs (without Train+): 30 km (Standard Annual €1,456 / Flex 80 €902 / Flex 120 €1,194 / Single Return €13.00), 50 km (Standard Annual €2,042 / Flex 80 €1,266 / Flex 120 €1,674 / Single Return €19.80), 120 km cap (Standard Annual €3,461 / Flex 80 €2,146 / Flex 120 €2,838 / Single Return €42.60).",
       "CNT / NAR CCT 19/9 (CAO 19/9) Official Statutory Employer Commute Contribution Scale effective 1 February 2026: Exact fixed statutory subsidies for 30 km (Standard €1,026 / Flex 80 €636 / Flex 120 €842), 50 km (Standard €1,440 / Flex 80 €893 / Flex 120 €1,181), 120 km cap (Standard €2,441 / Flex 80 €1,513 / Flex 120 €2,002). For custom routes, 62% (Flex 80), 82% (Flex 120), and 70.48% average CCT 19/9 are indicative approximations.",
       "Belgian Third-Party Payer System (Tiers Payant / Derdebetalersregeling): Under a qualifying 80/20 Third-Party Payer convention (80% employer + 20% Federal State), qualifying home-to-work season tickets are €0.00 net for the employee (standard third-party payer agreements without the 80/20 federal top-up are not automatically free). Employer public-transit reimbursement is generally tax-exempt under standard flat-rate professional expenses, subject to Belgian tax filing conditions."
     ],

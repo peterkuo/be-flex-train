@@ -15,12 +15,12 @@
     "effectiveFrom": "2026-02-01",
     "effectiveTo": "2027-01-31",
     "reviewDue": "2027-02-01",
-    "authority": "SNCB / NMBS & Conseil national du travail (CCT 19/9 / CAO 19/9)",
+    "authority": "SNCB / NMBS & Conseil national du travail (CCT 19/9 & 19/11 / CAO 19/9 & 19/11)",
     "officialUrl": "https://www.belgiantrain.be/en/tickets-and-railcards/season-tickets/flex-season-ticket",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Europe/Brussels",
     "sources": [
-      "SNCB / NMBS Official 2nd-Class Tariffs effective 1 February 2026 (belgiantrain.be / nmbs.be / sncb.be): +2.60% indexation on season tickets, max chargeable distance capped at 120 km (from 116 km). Exact verified 2nd-class Adult peak tariffs (without Train+): 30 km (Standard Annual €1,456 / Flex 80 €902 / Flex 120 €1,194 / Single Return €13.00), 50 km (Standard Annual €2,042 / Flex 80 €1,266 / Flex 120 €1,674 / Single Return €19.80), 120 km cap (Standard Annual €3,461 / Flex 80 €2,146 / Flex 120 €2,838 / Single Return €42.60).",
+      "SNCB / NMBS Official 2nd-Class Tariffs effective 1 February 2026 (belgiantrain.be / nmbs.be / sncb.be): +2.60% indexation on season tickets, max chargeable distance capped at 120 km (lowered from 150 km). Exact verified 2nd-class Adult peak tariffs (without Train+): 30 km (Standard Annual €1,456 / Flex 80 €902 / Flex 120 €1,194 / Single Return €13.00), 50 km (Standard Annual €2,042 / Flex 80 €1,266 / Flex 120 €1,674 / Single Return €19.80), 120 km cap (Standard Annual €3,461 / Flex 80 €2,146 / Flex 120 €2,838 / Single Return €42.60).",
       "CNT / NAR CCT 19/9 (CAO 19/9) Official Statutory Employer Commute Contribution Scale effective 1 February 2026: Exact fixed statutory subsidies for 30 km (Standard €1,026 / Flex 80 €636 / Flex 120 €842), 50 km (Standard €1,440 / Flex 80 €893 / Flex 120 €1,181), 120 km cap (Standard €2,441 / Flex 80 €1,513 / Flex 120 €2,002). For custom routes, 62% (Flex 80), 82% (Flex 120), and 70.48% average CCT 19/9 are indicative approximations.",
       "Belgian Third-Party Payer System (Tiers Payant / Derdebetalersregeling): Under a qualifying 80/20 Third-Party Payer convention (80% employer + 20% Federal State), qualifying home-to-work season tickets are €0.00 net for the employee (standard third-party payer agreements without the 80/20 federal top-up are not automatically free). Employer public-transit reimbursement is generally tax-exempt under standard flat-rate professional expenses, subject to Belgian tax filing conditions."
     ],

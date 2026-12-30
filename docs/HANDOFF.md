@@ -1,12 +1,13 @@
 # be-flex-train — 交接文件（HANDOFF）
 
-- **版本**：`v001 · Beta`
+- **版本**：`v003 · Beta`
 - **地區分類**：`(A)` 類比利時限定（`data-region="BE"`，法／荷／英三語 `[fr, nl, en]` UI ＋ 18 語 `tools/directory-names.json`）
-- **測試矩陣**：[tools/test-profile.json](../tools/test-profile.json)（`status: "confirmed"`, `v001`）
-- **發布狀態**：已完成 Codex Round-2 獨立官方法規與程式碼審核（`94/100 PASS: 0 P0 / 0 P1`，3,132 組交叉驗算零差異）、本機 `main` commit 與 Local `catalog.mjs` 登記，待 GH 發布員單線建倉、推送與投遞 `directory-queue`。
+- **法規規格書**：[docs/LAW-SPEC.md](./LAW-SPEC.md)（`R0-VERIFIED`，2027-01-01 核實）
+- **測試矩陣**：[tools/test-profile.json](../tools/test-profile.json)（`status: "confirmed"`, `v003`）
+- **發布狀態**：已發布至 `origin/main`（`https://github.com/peterkuo/be-flex-train.git`），並完成 `R0-VERIFIED` 法規補證、calculator-kit 升級重編與獨立唯讀評審團 2.2 驗收。
 
-## 官方依據（2026-02-01 生效）
-- **SNCB / NMBS 2026-02-01 官方 2 等車廂成人尖峰票價表（不含 Train+）**（`belgiantrain.be` / `nmbs.be` / `sncb.be`，+2.60%，116 km 起套用 120 km 上限）：
+## 官方依據（2026-02-01 生效，reviewDue 2027-02-01）
+- **SNCB / NMBS 2026-02-01 官方 2 等車廂成人尖峰票價表（不含 Train+）**（`belgiantrain.be` / `nmbs.be` / `sncb.be`，+2.60%，最高計費距離上限由 150 km 下調至 120 km）：
   - **30 km**：Standard Annual €1,456（CCT 19/9 法定補助 €1,026）、Flex 80 €902（CCT €636）、Flex 120 €1,194（CCT €842）、單程來回 €13.00。
   - **50 km**：Standard Annual €2,042（CCT 19/9 法定補助 €1,440）、Flex 80 €1,266（CCT €893）、Flex 120 €1,674（CCT €1,181）、單程來回 €19.80。
   - **120 km 上限**：Standard Annual €3,461（CCT 19/9 法定補助 €2,441）、Flex 80 €2,146（CCT €1,513）、Flex 120 €2,838（CCT €2,002）、單程來回 €42.60。
